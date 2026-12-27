@@ -1097,7 +1097,8 @@ static void cfg_init_defaults(cfg_t *cfg)
 				if (strcasecmp(cfg->opts[i].name, cfg->opts[j].name))
 					continue;
 			} else {
-				if (strcmp(cfg->opts[i].name, cfg->opts[j].name))
+				if (cfg->opts[i].name[0] != cfg->opts[j].name[0] ||
+				    strcmp(cfg->opts[i].name, cfg->opts[j].name))
 					continue;
 			}
 			/*
